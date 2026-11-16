@@ -5,9 +5,11 @@ set key maxrows 4
 set key right top
 
 set key font "Arial, 28"
+set nologscale x
 set xlabel ''
 set ylabel ''
 set format x 
+
 
 ##############################
 g0CS(phi) = (1.-phi/2.)/(1.-phi)**3
@@ -358,6 +360,55 @@ plot \
 'coeff.txt' u (($1)==0.3?  $2 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 4 ps 4 lw 4 lt 6 title '',\
 'coeff.txt' u (($1)==0.1?  $2 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 8 ps 4 lw 4 lt 7 title '',\
 'coeff.txt' u (($1)==0.01? $2 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 2 ps 4 lw 4 lt 8 title '',\
+'coeff.txt' u 1:(1/0) pt 6 ps 4 lw 4 lt 1 title '0.45',\
+'coeff.txt' u 1:(1/0) pt 4 ps 4 lw 4 lt 6 title '0.30',\
+'coeff.txt' u 1:(1/0) pt 8 ps 4 lw 4 lt 7 title '0.10',\
+'coeff.txt' u 1:(1/0) pt 2 ps 4 lw 4 lt 8 title '0.01'
+
+##############################
+# inverse of sqrt(theta)
+##############################
+set xrange[0:0.5]
+set xtics 0.1
+set logscale y
+set yrange[1e-2:1e1]
+set ytics 10
+set format y '10^{%L}'
+set key at graph 0.95, 0.3
+set output 'inv_theta_phi.eps'
+plot \
+'e_0.95.txt' u 1:(1./sqrt($2)) w l lw 4 lt 1 dt 1 title '\',\
+'e_0.90.txt' u 1:(1./sqrt($2)) w l lw 4 lt 6 dt 2 title '\',\
+'e_0.80.txt' u 1:(1./sqrt($2)) w l lw 4 lt 7 dt 3 title '\',\
+'e_0.70.txt' u 1:(1./sqrt($2)) w l lw 4 lt 8 dt 4 title '\',\
+'coeff.txt' u (($2)==0.95? $1 : 1/0):(1./sqrt($3)) pt 6 ps 4 lw 4 lt 1 title '',\
+'coeff.txt' u (($2)==0.9?  $1 : 1/0):(1./sqrt($3)) pt 4 ps 4 lw 4 lt 6 title '',\
+'coeff.txt' u (($2)==0.8?  $1 : 1/0):(1./sqrt($3)) pt 8 ps 4 lw 4 lt 7 title '',\
+'coeff.txt' u (($2)==0.7?  $1 : 1/0):(1./sqrt($3)) pt 2 ps 4 lw 4 lt 8 title '',\
+'coeff.txt' u 1:(1/0) pt 6 ps 4 lw 4 lt 1 title '0.95',\
+'coeff.txt' u 1:(1/0) pt 4 ps 4 lw 4 lt 6 title '0.90',\
+'coeff.txt' u 1:(1/0) pt 8 ps 4 lw 4 lt 7 title '0.80',\
+'coeff.txt' u 1:(1/0) pt 2 ps 4 lw 4 lt 8 title '0.70'
+
+set logscale x
+set xtics 10
+set xrange[1e-2:1e0]
+set yrange[1e-2:1e2]
+set ytics 10
+set format xy '10^{%L}'
+set key at graph 0.55, 0.90
+f(x) = ((x-0.15)*(0.5-x)>0) ? 0.07*sqrt(x) : 1/0
+set output 'inv_theta_e.eps'
+plot \
+f(x) lw 4 lt 8 dt 2 notitle,\
+'phi_0.45.txt' u (1.-($1)):(1./sqrt($2)) w l lw 4 lt 1 dt 1 title '\',\
+'phi_0.30.txt' u (1.-($1)):(1./sqrt($2)) w l lw 4 lt 6 dt 2 title '\',\
+'phi_0.10.txt' u (1.-($1)):(1./sqrt($2)) w l lw 4 lt 7 dt 3 title '\',\
+'phi_0.01.txt' u (1.-($1)):(1./sqrt($2)) w l lw 4 lt 8 dt 4 title '\',\
+'coeff.txt' u (($1)==0.45? 1.-$2 : 1/0):(1./sqrt($3)) pt 6 ps 4 lw 4 lt 1 title '',\
+'coeff.txt' u (($1)==0.3?  1.-$2 : 1/0):(1./sqrt($3)) pt 4 ps 4 lw 4 lt 6 title '',\
+'coeff.txt' u (($1)==0.1?  1.-$2 : 1/0):(1./sqrt($3)) pt 8 ps 4 lw 4 lt 7 title '',\
+'coeff.txt' u (($1)==0.01? 1.-$2 : 1/0):(1./sqrt($3)) pt 2 ps 4 lw 4 lt 8 title '',\
 'coeff.txt' u 1:(1/0) pt 6 ps 4 lw 4 lt 1 title '0.45',\
 'coeff.txt' u 1:(1/0) pt 4 ps 4 lw 4 lt 6 title '0.30',\
 'coeff.txt' u 1:(1/0) pt 8 ps 4 lw 4 lt 7 title '0.10',\
