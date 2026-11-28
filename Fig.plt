@@ -329,19 +329,19 @@ plot \
 ##############################
 set xrange[0:0.5]
 set xtics 0.1
-set yrange[-0.6:0.2]
+set yrange[-0.1:0.4]
 set ytics 0.2
-set key at graph 0.95, 0.3
+set key at graph 0.95, 0.90
 set output 'angle_phi.eps'
 plot \
 'e_0.95.txt' u 1:($7-(pi/4.)) w l lw 4 lt 1 dt 1 title '\',\
 'e_0.90.txt' u 1:($7-(pi/4.)) w l lw 4 lt 6 dt 2 title '\',\
 'e_0.80.txt' u 1:($7-(pi/4.)) w l lw 4 lt 7 dt 3 title '\',\
 'e_0.70.txt' u 1:($7-(pi/4.)) w l lw 4 lt 8 dt 4 title '\',\
-'coeff.txt' u (($2)==0.95? $1 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 6 ps 4 lw 4 lt 1 title '',\
-'coeff.txt' u (($2)==0.9?  $1 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 4 ps 4 lw 4 lt 6 title '',\
-'coeff.txt' u (($2)==0.8?  $1 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 8 ps 4 lw 4 lt 7 title '',\
-'coeff.txt' u (($2)==0.7?  $1 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 2 ps 4 lw 4 lt 8 title '',\
+'coeff.txt' u (($2)==0.95? $1 : 1/0):(0.5*atan2($9,-2.0*$5/$7)) pt 6 ps 4 lw 4 lt 1 title '',\
+'coeff.txt' u (($2)==0.9?  $1 : 1/0):(0.5*atan2($9,-2.0*$5/$7)) pt 4 ps 4 lw 4 lt 6 title '',\
+'coeff.txt' u (($2)==0.8?  $1 : 1/0):(0.5*atan2($9,-2.0*$5/$7)) pt 8 ps 4 lw 4 lt 7 title '',\
+'coeff.txt' u (($2)==0.7?  $1 : 1/0):(0.5*atan2($9,-2.0*$5/$7)) pt 2 ps 4 lw 4 lt 8 title '',\
 'coeff.txt' u 1:(1/0) pt 6 ps 4 lw 4 lt 1 title '0.95',\
 'coeff.txt' u 1:(1/0) pt 4 ps 4 lw 4 lt 6 title '0.90',\
 'coeff.txt' u 1:(1/0) pt 8 ps 4 lw 4 lt 7 title '0.80',\
@@ -349,17 +349,17 @@ plot \
 
 set xrange[0:1]
 set xtics 0.2
-set yrange[-1.2:0.2]
+set yrange[-0.1:0.8]
 set output 'angle_e.eps'
 plot \
 'phi_0.45.txt' u 1:($7-(pi/4.)) w l lw 4 lt 1 dt 1 title '\',\
 'phi_0.30.txt' u 1:($7-(pi/4.)) w l lw 4 lt 6 dt 2 title '\',\
 'phi_0.10.txt' u 1:($7-(pi/4.)) w l lw 4 lt 7 dt 3 title '\',\
 'phi_0.01.txt' u 1:($7-(pi/4.)) w l lw 4 lt 8 dt 4 title '\',\
-'coeff.txt' u (($1)==0.45? $2 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 6 ps 4 lw 4 lt 1 title '',\
-'coeff.txt' u (($1)==0.3?  $2 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 4 ps 4 lw 4 lt 6 title '',\
-'coeff.txt' u (($1)==0.1?  $2 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 8 ps 4 lw 4 lt 7 title '',\
-'coeff.txt' u (($1)==0.01? $2 : 1/0):(-0.5*atan2(2*($5),($9))-(pi/4.)) pt 2 ps 4 lw 4 lt 8 title '',\
+'coeff.txt' u (($1)==0.45? $2 : 1/0):(0.5*atan2($9,-2.0*$5/$7)) pt 6 ps 4 lw 4 lt 1 title '',\
+'coeff.txt' u (($1)==0.3?  $2 : 1/0):(0.5*atan2($9,-2.0*$5/$7)) pt 4 ps 4 lw 4 lt 6 title '',\
+'coeff.txt' u (($1)==0.1?  $2 : 1/0):(0.5*atan2($9,-2.0*$5/$7)) pt 8 ps 4 lw 4 lt 7 title '',\
+'coeff.txt' u (($1)==0.01? $2 : 1/0):(0.5*atan2($9,-2.0*$5/$7)) pt 2 ps 4 lw 4 lt 8 title '',\
 'coeff.txt' u 1:(1/0) pt 6 ps 4 lw 4 lt 1 title '0.45',\
 'coeff.txt' u 1:(1/0) pt 4 ps 4 lw 4 lt 6 title '0.30',\
 'coeff.txt' u 1:(1/0) pt 8 ps 4 lw 4 lt 7 title '0.10',\

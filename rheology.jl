@@ -44,5 +44,5 @@ function cal_angle(phi, e, theta, Pi_xx, Pi_yy, Pi_xy)
 
 	val1 = Pi_xx + Pi_c_xx(phi, e, theta, Pi_xx, Pi_yy, Pi_xy) - (Pi_yy + Pi_c_yy(phi, e, theta, Pi_xx, Pi_yy, Pi_xy))
 	val2 = 2*(Pi_xy + Pi_c_xy(phi, e, theta, Pi_xx, Pi_yy, Pi_xy))
-	return -(1/2)*atan(val2, val1)
+	return (1/2)*atan(-val2, -val1)
 end
